@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SADAA Agency | La Référence B2B en Algérie</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-black: #030305;
+            --bg-card: rgba(255, 255, 255, 0.02);
+            --gold-main: #D4AF37;
+            --gold-glow: rgba(212, 175, 55, 0.4);
+            --accent-green: #25D366;
+            --text-light: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* --- STICKY NAV --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(3, 3, 5, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #fff;
+            text-transform: uppercase;
+        }
+        .logo span { color: var(--gold-main); }
+
+        .nav-cta {
+            background: var(--gold-main);
+            color: #000;
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 800;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+        .nav-cta:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--gold-glow); }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 60px;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, var(--bg-black) 60%);
+            position: relative;
+        }
+
+        .hero-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            color: var(--gold-main);
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 85px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            max-width: 900px;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+        .hero h1 span { color: var(--gold-main); }
+
+        .hero p {
+            font-size: clamp(16px, 2vw, 22px);
+            color: var(--text-dim);
+            max-width: 700px;
+            margin-bottom: 40px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #D4AF37 0%, #F9E596 100%);
+            color: #000;
+            padding: 18px 40px;
+            font-size: 18px;
+            font-weight: 800;
+            border-radius: 50px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.5);
+        }
+
+        /* --- GLOBAL SECTION STYLES --- */
+        .section-wrapper {
+            padding: 100px 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 45px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-dim);
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 60px;
+        }
+
+        /* --- THE LOGIC (CARDS) --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: left;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+        }
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold-main);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .icon-box {
+            background: rgba(212, 175, 55, 0.1);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            color: var(--gold-main);
+            font-size: 24px;
+        }
+
+        .card h3 { font-size: 24px; margin-bottom: 15px; }
+        .card p { color: var(--text-dim); line-height: 1.6; }
+
+        /* --- THE PROCESS (4 STEPS) --- */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            position: relative;
+        }
+
+        .process-step {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 30px 25px;
+            border-radius: 16px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            font-size: 60px;
+            font-weight: 900;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(212, 175, 55, 0.3);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            opacity: 0.5;
+        }
+
+        .process-step h4 {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--gold-main);
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+
+        .process-step p {
+            color: var(--text-dim);
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* --- ROI BANNER --- */
+        .roi-banner {
+            background: linear-gradient(90deg, rgba(20,20,20,1) 0%, rgba(30,30,30,1) 100%);
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 80px 5%;
+            text-align: center;
+        }
+
+        .roi-banner h2 { font-size: 36px; margin-bottom: 20px; }
+        .roi-banner p { color: var(--gold-main); font-size: 22px; font-weight: 700; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #010102;
+            padding: 60px 5% 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h3 {
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 20px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p {
+            color: var(--text-dim);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-col ul li a {
+            color: #ffffff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--gold-main);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 14px;
+            color: var(--text-dim);
+        }
+
+        .made-with-power {
+            font-weight: 900;
+            color: var(--text-light);
+            margin-top: 10px;
+            letter-spacing: 2px;
+            font-size: 12px;
+        }
+        .made-with-power span {
+            color: var(--gold-main);
+        }
+
+        /* --- FLOATING WHATSAPP BUTTON --- */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--accent-green);
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 35px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            text-decoration: none;
+            transition: all 0.3s;
+            animation: pulse-green 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        @keyframes pulse-green {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY NAV -->
+    <nav>
+        <div class="logo">SADAA<span>.</span></div>
+        <a href="#process" class="nav-cta">Voir le Processus</a>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge"><i class="fa-solid fa-ranking-star"></i> Le Premier Cabinet Digital en Algérie</div>
+        <h1>Arrêtez d'Être Invisible. <span>Dominez Votre Ville.</span></h1>
+        <p>Plus de 85% de vos futurs patients vous cherchent sur Google Maps en ce moment. Si vous n'êtes pas le premier résultat, vos concurrents encaissent l'argent.</p>
+        <a href="https://wa.me/213000000000?text=Je%20veux%20dominer%20Google%20Maps.%20Donnez-moi%20les%20détails." class="btn-primary">Réserver le Monopole de ma Ville</a>
+    </section>
+
+    <!-- THE PROCESS SECTION (NEW) -->
+    <section class="section-wrapper" id="process">
+        <h2 class="section-title">De l'Anonymat au Succès Garanti</h2>
+        <p class="section-subtitle">Nous ne faisons pas les choses au hasard. Voici notre méthode chirurgicale pour faire de votre clinique la référence absolue dans votre région.</p>
+        
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <h4>Le Diagnostic</h4>
+                <p>Vous nous contactez. Nous effectuons une analyse profonde de votre réputation digitale actuelle et calculons exactement combien de patients vous perdez face à vos concurrents.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <h4>L'Ordonnance</h4>
+                <p>Lors d'un court appel stratégique, nous vous montrons le plan d'attaque exact pour guérir vos faiblesses (Avis Google, Référencement Map, WhatsApp).</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <h4>L'Alliance</h4>
+                <p>Nous signons notre accord. Notre équipe de spécialistes prend instantanément le contrôle pour corriger votre présence en ligne.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <h4>La Domination</h4>
+                <p>Votre clinique passe N°1. Votre téléphone et votre WhatsApp commencent à sonner quotidiennement avec de nouveaux patients de qualité.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES (SIMPLIFIED TITLES) -->
+    <section class="section-wrapper" style="padding-top: 20px;">
+        <h2 class="section-title">Notre Méthode Pour Remplir Votre Clinique</h2>
+        <p class="section-subtitle">Fini les promesses vides. Nous transformons votre présence Google en un aimant à patients.</p>
+        <div class="grid">
+            <div class="card">
+                <div class="icon-box"><i class="fa-solid fa-location-crosshairs"></i></div>
+                <h3>Visibilité Numéro 1</h3>
+                <p>Nous manipulons l'algorithme SEO local pour forcer votre clinique à apparaître tout en haut des recherches Google dans votre ville.</p>
+            </div>
+            <div class="card">
+                <div class="icon-box"><i class="fa-solid fa-star"></i></div>
+                <h3>La Machine à Réputation</h3>
+                <p>Les patients choisissent le dentiste le mieux noté. Notre système obtient massivement des avis 5 étoiles de vos véritables patients.</p>
+            </div>
+            <div class="card">
+                <div class="icon-box"><i class="fa-brands fa-whatsapp"></i></div>
+                <h3>Le Raccourci WhatsApp</h3>
+                <p>Aucun site web inutile. Le patient cherche -> Il clique -> Il demande directement un rendez-vous à votre secrétaire sur WhatsApp. Zéro obstacle.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROI BANNER -->
+    <section class="roi-banner">
+        <h2>Une Offre à Risque Zéro pour les Cliniques Privées</h2>
+        <p>Notre service complet est rentabilisé par vos 3 premiers nouveaux patients.<br>Les 40 suivants sont totalement pour vous.</p>
+    </section>
+
+    <!-- FULL FOOTER (NEW) -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <div class="logo">SADAA<span>.</span></div>
+                <p style="margin-top: 15px;">Le premier cabinet de consulting digital en Algérie dédié à la croissance explosive des professionnels de la santé et de l'immobilier.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="#">Accueil</a></li>
+                    <li><a href="#process">Notre Processus</a></li>
+                    <li><a href="#">Audit Gratuit</a></li>
+                    <li><a href="#">Mentions Légales</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Rapide</h3>
+                <ul>
+                    <li><i class="fa-brands fa-whatsapp" style="color: var(--accent-green); margin-right: 8px;"></i> WhatsApp Uniquement</li>
+                    <li><i class="fa-solid fa-envelope" style="color: var(--gold-main); margin-right: 8px;"></i> contact@sadaa.dz</li>
+                    <li><i class="fa-solid fa-location-dot" style="margin-right: 8px;"></i> Algérie (National)</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            © 2026 SADAA Digital Agency. Tous droits réservés. Par des experts, pour des experts.
+            <div class="made-with-power">MADE BY <span>SADAA</span> WITH POWER</div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/213000000000?text=Je%20suis%20prêt%20à%20devenir%20le%20N°1." class="whatsapp-float" target="_blank">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
