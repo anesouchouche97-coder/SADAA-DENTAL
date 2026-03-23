@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "antigravity-brain": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/Users/apple/.gemini/antigravity/brain/0783618d-48ee-4a5b-aff0-9f8a435f6ca7"
+      ],
+      "description": "Direct access to your Antigravity workspace brain — reads all conversations, files, and notes about SADAA services"
+    }
+  }
+}
