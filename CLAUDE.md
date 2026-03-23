@@ -13,7 +13,7 @@ These two files contain the full DNA of SADAA — strategy, services, market dat
 
 All business assets are at:
 ```
-/Users/apple/.gemini/antigravity/brain/0783618d-48ee-4a5b-aff0-9f8a435f6ca7/
+/Users/apple/.gemini/antigravity/brain/0783618d-48ee-4a5b-aff0-9f8a435f6ca7/SADAA-DENTAL/brain-data/
 ```
 
 ## What's Inside the Brain
