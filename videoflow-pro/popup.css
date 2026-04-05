@@ -1,0 +1,89 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  width: 200px;
+  background: #050A18;
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 11px;
+  overflow: hidden;
+}
+
+.launcher {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-bottom: 1px solid #1E2D4A;
+}
+
+.launcher-logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.launcher-v {
+  color: #C9A84C;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.launcher-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 0.3px;
+}
+
+.open-btn {
+  background: #C9A84C;
+  color: #050A18;
+  border: none;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.open-btn:hover {
+  background: #F0D080;
+}
+
+.shortcuts {
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.shortcut-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.shortcut-row span {
+  color: #7A8BA5;
+  font-size: 9px;
+  font-weight: 400;
+  flex: 1;
+  text-align: right;
+}
+
+kbd {
+  background: #0C1629;
+  border: 1px solid #1E2D4A;
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-family: 'Montserrat', monospace;
+  font-size: 8px;
+  color: #C9A84C;
+  white-space: nowrap;
+  font-weight: 600;
+}
