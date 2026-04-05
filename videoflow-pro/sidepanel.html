@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VideoFlow Pro</title>
+  <link rel="stylesheet" href="assets/fonts.css">
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+
+  <!-- Sticky Tab Navigation -->
+  <nav class="tab-nav" id="tabNav">
+    <button class="tab-btn active" data-action="switch-tab" data-tab="dashboard">
+      <span class="tab-icon">⊞</span>
+      <span class="tab-label">Dash</span>
+    </button>
+    <button class="tab-btn" data-action="switch-tab" data-tab="projects">
+      <span class="tab-icon">◈</span>
+      <span class="tab-label">Projects</span>
+    </button>
+    <button class="tab-btn" data-action="switch-tab" data-tab="prompts">
+      <span class="tab-icon">✦</span>
+      <span class="tab-label">Prompts</span>
+    </button>
+    <button class="tab-btn" data-action="switch-tab" data-tab="templates">
+      <span class="tab-icon">⊡</span>
+      <span class="tab-label">Templates</span>
+    </button>
+  </nav>
+
+  <!-- Tab Content -->
+  <main class="tab-content">
+    <div id="tab-dashboard" class="tab-pane active"></div>
+    <div id="tab-projects" class="tab-pane"></div>
+    <div id="tab-prompts" class="tab-pane"></div>
+    <div id="tab-templates" class="tab-pane"></div>
+  </main>
+
+  <!-- Modal Overlay -->
+  <div id="modal-overlay" class="modal-overlay hidden" data-action="close-modal-overlay">
+    <div id="modal-container" class="modal-container" role="dialog" aria-modal="true">
+      <!-- Injected by JS -->
+    </div>
+  </div>
+
+  <!-- Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Confetti Container -->
+  <div id="confetti-container" class="confetti-container" aria-hidden="true"></div>
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>
